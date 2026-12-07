@@ -47,9 +47,8 @@ ai-accelerator-capstone-*.md
 # cobra/radio videos live in the steveminster-site-media public Blob store
 public/images/off-the-clock/cobra/radio/*.mp4
 
-# Bandits planning spec + design-tool sources (local reference only)
+# Bandits planning spec (local reference only)
 BANDITS_INTEGRATION_README.md
-bandits-design-reference/
 
 # Wrestling scorer planning spec + licensed rule summary (local reference only), and the
 # dashboard-only roster file (real names never go in the repo)
