@@ -1,0 +1,26 @@
+---
+// src/pages/sandbox/portfolio-game/host.astro
+// Portfolio Game, facilitator view for the projector: timer, scoreboard, answer key, QR.
+// Client-side only. Spec: PORTFOLIO-GAME-README.md section 3 (local, untracked).
+import HostApp from '../../../components/PortfolioGame/HostApp.tsx';
+import WarningBanner from '../../../components/PortfolioGame/WarningBanner.tsx';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#172D32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <title>Facilitator · Run the Program: the Bluefields portfolio game</title>
+  </head>
+  <body style="margin:0;background:#fff;">
+    <HostApp client:load />
+    <WarningBanner />
+  </body>
+</html>

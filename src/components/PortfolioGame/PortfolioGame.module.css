@@ -43,6 +43,11 @@
   margin: 0 auto;
   padding: 1.25rem 1rem 1rem;
 }
+.headerWide {
+  max-width: 1800px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
 .eyebrowDark {
   font-family: var(--heading);
   font-size: 0.8125rem;

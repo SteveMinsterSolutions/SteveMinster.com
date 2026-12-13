@@ -11,7 +11,7 @@
     "assemble:stage2": "node scripts/assemble-stage2.mjs",
     "assemble:stage3": "node scripts/assemble-stage3.mjs",
     "test:wrestling": "node --test src/lib/wrestling/scoring.test.ts",
-    "test:portfolio-game": "node --test src/components/PortfolioGame/scoring.test.ts"
+    "test:portfolio-game": "node --test src/components/PortfolioGame/scoring.test.ts src/components/PortfolioGame/hostState.test.ts"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",

@@ -7,16 +7,22 @@ export function GameHeader({
   programName,
   roundLabel,
   disclaimer,
+  heading = 'Pick your table',
+  wide = false,
 }: {
   title: string;
   tableNumber?: number;
   programName?: string;
   roundLabel?: string;
   disclaimer: string;
+  /** Shown when there's no program, e.g. on the facilitator view. */
+  heading?: string;
+  /** Match the facilitator view's wider layout. */
+  wide?: boolean;
 }) {
   return (
     <header className={s.header}>
-      <div className={s.headerInner}>
+      <div className={`${s.headerInner} ${wide ? s.headerWide : ''}`}>
         <p className={s.eyebrowDark}>{title}</p>
         {programName ? (
           <h1 className={s.programName}>
@@ -24,7 +30,7 @@ export function GameHeader({
             {programName}
           </h1>
         ) : (
-          <h1 className={s.programName}>Pick your table</h1>
+          <h1 className={s.programName}>{heading}</h1>
         )}
         {roundLabel && <p className={s.roundLabel}>{roundLabel}</p>}
       </div>
