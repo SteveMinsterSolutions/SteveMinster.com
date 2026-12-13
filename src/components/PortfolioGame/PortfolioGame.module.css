@@ -41,7 +41,8 @@
 .headerInner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 1.25rem 1rem 1rem;
+  padding: calc(1.25rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 1rem
+    max(1rem, env(safe-area-inset-left));
 }
 .headerWide {
   max-width: 1800px;
@@ -83,7 +84,7 @@
   padding: 0.5rem 1rem;
   background: var(--shoreline);
   color: var(--slate);
-  font-size: 0.875rem;
+  font-size: 1rem; /* running text >= 16px */
   text-align: center;
   border-bottom: 1px solid var(--mist);
 }
@@ -98,7 +99,12 @@
 .section {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 1.25rem 1rem 1.5rem;
+  padding: 1.25rem max(1rem, env(safe-area-inset-right)) 1.5rem max(1rem, env(safe-area-inset-left));
+}
+/* Keyboard focus or scroll-into-view never parks a control under the pinned live panel. */
+.section button,
+.section label {
+  scroll-margin-bottom: 9rem;
 }
 .lead {
   font-size: 1.125rem;
@@ -107,7 +113,7 @@
 }
 .hint {
   color: var(--slate);
-  font-size: 0.9375rem;
+  font-size: 1rem; /* running text >= 16px */
   margin: 0.5rem 0;
 }
 .actionsRow {
@@ -234,7 +240,7 @@
   color: var(--midnight);
 }
 .joinCats {
-  font-size: 0.9375rem;
+  font-size: 1rem; /* running text >= 16px */
   color: var(--slate);
 }
 
@@ -357,7 +363,7 @@
 }
 .accountCategory {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1rem; /* running text >= 16px */
   color: var(--slate);
 }
 .stats {
@@ -398,7 +404,7 @@
   padding: 0.5rem 0.75rem;
   background: var(--white);
   border-left: 4px solid var(--teal);
-  font-size: 0.9375rem;
+  font-size: 1rem; /* running text >= 16px */
   color: var(--storm);
 }
 .toggle {
@@ -439,7 +445,9 @@
   background: var(--midnight);
   color: var(--white);
   box-shadow: 0 -4px 16px rgba(23, 45, 50, 0.25);
-  padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom));
+  /* Clears the iPhone home bar and, in landscape, the notch. */
+  padding: 0.625rem max(0.75rem, env(safe-area-inset-right)) calc(0.625rem + env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
 }
 .liveInner {
   max-width: 1120px;
@@ -454,7 +462,7 @@
   min-width: 0;
 }
 .liveLabel {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -478,7 +486,7 @@
   max-width: 1120px;
   margin: 0.375rem auto 0;
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: 1rem; /* running text >= 16px */
   color: #ffd27a;
 }
 .liveWarning::before {
@@ -511,7 +519,7 @@
 }
 .tileQuestion {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1rem; /* running text >= 16px */
   font-weight: 700;
   color: var(--deep-teal);
 }
@@ -532,7 +540,7 @@
 }
 .tileDetail {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1rem; /* running text >= 16px */
   color: var(--slate);
 }
 .tileFlag {
@@ -548,8 +556,8 @@
   gap: 0.375rem;
 }
 .healthBtn {
-  min-height: 2.5rem;
-  font-size: 0.875rem;
+  min-height: 2.75rem; /* 44px tap target */
+  font-size: 1rem;
   font-weight: 700;
   border-radius: 8px;
   border: 1px solid var(--mist);
@@ -668,14 +676,14 @@
 .rowNote {
   display: block;
   font-weight: 400;
-  font-size: 0.875rem;
+  font-size: 1rem; /* running text >= 16px */
   color: var(--slate);
 }
 .hardStopList {
   margin: 0.375rem 0 0;
   padding-left: 1.125rem;
   font-weight: 400;
-  font-size: 0.9375rem;
+  font-size: 1rem; /* running text >= 16px */
   color: var(--storm);
 }
 .finalScore {
@@ -695,7 +703,7 @@
 }
 .finalNote {
   margin: 0.5rem 0 0;
-  font-size: 0.875rem;
+  font-size: 1rem; /* running text >= 16px */
   color: var(--shoreline-teal);
 }
 .lesson {
@@ -745,7 +753,8 @@
   font-family: 'Outfit', Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   letter-spacing: 0.04em;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem max(1.5rem, env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom))
+    max(1.5rem, env(safe-area-inset-left));
   text-align: center;
   width: 100%;
   box-sizing: border-box;

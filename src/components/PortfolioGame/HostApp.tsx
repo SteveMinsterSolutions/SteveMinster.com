@@ -9,24 +9,29 @@ import {
   saveHostState, startTimer, timeLeft, DEFAULT_TIMER_MS, type HostState,
 } from './hostState.ts';
 import { ConfirmButton, GameHeader } from './ui.tsx';
-import qrMain from './qr/portfolio-game-qr.svg?url';
-import qrSports from './qr/portfolio-game-qr-sports.svg?url';
-import qrOutdoor from './qr/portfolio-game-qr-outdoor.svg?url';
-import qrEntertainment from './qr/portfolio-game-qr-entertainment.svg?url';
-import qrMarine from './qr/portfolio-game-qr-marine.svg?url';
-import qrDealers from './qr/portfolio-game-qr-dealers.svg?url';
+// QR SVGs are bundled as text and shown as data: URIs, so nothing loads after the page
+// does (offline, criterion 1). As separate files, the table codes behind the toggle would
+// only be fetched when it opens.
+import qrMainSvg from './qr/portfolio-game-qr.svg?raw';
+import qrSportsSvg from './qr/portfolio-game-qr-sports.svg?raw';
+import qrOutdoorSvg from './qr/portfolio-game-qr-outdoor.svg?raw';
+import qrEntertainmentSvg from './qr/portfolio-game-qr-entertainment.svg?raw';
+import qrMarineSvg from './qr/portfolio-game-qr-marine.svg?raw';
+import qrDealersSvg from './qr/portfolio-game-qr-dealers.svg?raw';
 import s from './PortfolioGame.module.css';
 import h from './Host.module.css';
 
 const config = configJson as unknown as GameConfig;
 const programIds = config.programs.map((p) => p.id);
 const TABLE_URL = 'www.steveminster.com/sandbox/portfolio-game';
+const svgDataUri = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+const qrMain = svgDataUri(qrMainSvg);
 const TABLE_QR: Record<string, string> = {
-  sports: qrSports,
-  outdoor: qrOutdoor,
-  entertainment: qrEntertainment,
-  marine: qrMarine,
-  dealers: qrDealers,
+  sports: svgDataUri(qrSportsSvg),
+  outdoor: svgDataUri(qrOutdoorSvg),
+  entertainment: svgDataUri(qrEntertainmentSvg),
+  marine: svgDataUri(qrMarineSvg),
+  dealers: svgDataUri(qrDealersSvg),
 };
 
 function clock(ms: number): string {
