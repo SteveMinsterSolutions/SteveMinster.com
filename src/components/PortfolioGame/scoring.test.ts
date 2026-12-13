@@ -15,7 +15,7 @@ const config: GameConfig = JSON.parse(
 
 const program = (id: string): Program => {
   const p = findProgram(config, id);
-  assert.ok(p, `program ${id} is in the config`);
+  if (!p) throw new Error(`program ${id} is not in the config`);
   return p;
 };
 

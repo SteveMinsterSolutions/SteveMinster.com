@@ -1,0 +1,757 @@
+/* Portfolio Game: Bluefields palette (README section 6). Outfit for headings, Arial for body. */
+.app {
+  --midnight: #172d32;
+  --storm: #31484d;
+  --slate: #516266;
+  --deep-teal: #005367;
+  --teal: #00869b;
+  --shoreline-teal: #8fc9d2;
+  --mist: #d6e3e8;
+  --shoreline: #edf3f5;
+  --white: #ffffff;
+  /* Health: the one exception to the palette, kept muted, always with words. */
+  --green: #2f6b4a;
+  --green-bg: #e2efe7;
+  --amber: #7a5b12;
+  --amber-bg: #f5ecd3;
+  --red: #8f352d;
+  --red-bg: #f4e0dd;
+
+  --heading: 'Outfit', Arial, Helvetica, sans-serif;
+  --body: Arial, Helvetica, system-ui, sans-serif;
+
+  font-family: var(--body);
+  color: var(--storm);
+  background: var(--white);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.app *,
+.app *::before,
+.app *::after {
+  box-sizing: border-box;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.header {
+  background: var(--midnight);
+  color: var(--white);
+}
+.headerInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 1rem;
+}
+.eyebrowDark {
+  font-family: var(--heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--shoreline-teal);
+  margin: 0 0 0.25rem;
+}
+.programName {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1.05;
+  margin: 0;
+  color: var(--white);
+}
+.tableTag {
+  display: block;
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--shoreline-teal);
+  margin-bottom: 0.15em;
+}
+.roundLabel {
+  font-family: var(--heading);
+  font-size: 1.125rem;
+  margin: 0.5rem 0 0;
+  color: var(--white);
+}
+.disclaimer {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--shoreline);
+  color: var(--slate);
+  font-size: 0.875rem;
+  text-align: center;
+  border-bottom: 1px solid var(--mist);
+}
+.loading {
+  max-width: 1120px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: var(--slate);
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 1.5rem;
+}
+.lead {
+  font-size: 1.125rem;
+  color: var(--storm);
+  margin: 0 0 1.25rem;
+}
+.hint {
+  color: var(--slate);
+  font-size: 0.9375rem;
+  margin: 0.5rem 0;
+}
+.actionsRow {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.btnPrimary,
+.btnOutline,
+.btnQuiet {
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: 1.125rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.btnPrimary {
+  background: var(--midnight);
+  color: var(--white);
+  border: 2px solid var(--midnight);
+}
+.btnPrimary:hover:not(:disabled) {
+  background: var(--deep-teal);
+  border-color: var(--deep-teal);
+}
+.btnPrimary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btnOutline {
+  background: var(--white);
+  color: var(--midnight);
+  border: 2px solid var(--midnight);
+}
+.btnQuiet {
+  background: transparent;
+  color: var(--slate);
+  border: 1px solid var(--mist);
+  font-size: 1rem;
+  min-height: 2.75rem;
+}
+.btnPrimary:focus-visible,
+.btnOutline:focus-visible,
+.btnQuiet:focus-visible,
+.toggleBtn:focus-visible,
+.healthBtn:focus-visible,
+.joinButton:focus-visible,
+.choice:focus-within {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+.confirmBox {
+  background: var(--shoreline);
+  border: 2px solid var(--midnight);
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 34rem;
+}
+.confirmQuestion {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  color: var(--midnight);
+}
+.confirmButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.newGame {
+  max-width: 1120px;
+  margin: 1rem auto 2rem;
+  padding: 0 1rem;
+}
+
+/* ─── Join ───────────────────────────────────────────────── */
+.joinList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 720px) {
+  .joinList { grid-template-columns: repeat(2, 1fr); }
+}
+.joinButton {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.25rem;
+  background: var(--shoreline);
+  border: 2px solid var(--mist);
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--storm);
+}
+.joinButtonOn {
+  border-color: var(--midnight);
+  background: var(--white);
+  box-shadow: inset 6px 0 0 var(--teal);
+}
+.joinTable {
+  font-family: var(--heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--deep-teal);
+}
+.joinName {
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--midnight);
+}
+.joinCats {
+  font-size: 0.9375rem;
+  color: var(--slate);
+}
+
+/* ─── Choices (stance, cause, action) ────────────────────── */
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  min-width: 0;
+}
+.legend {
+  font-family: var(--heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--deep-teal);
+  margin-bottom: 0.5rem;
+  padding: 0;
+  text-align: left;
+}
+.stanceRow {
+  display: grid;
+  gap: 0.5rem;
+}
+@media (min-width: 720px) {
+  .stanceRow { grid-template-columns: repeat(3, 1fr); }
+}
+.optionList {
+  display: grid;
+  gap: 0.5rem;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  background: var(--shoreline);
+  border: 2px solid var(--mist);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--storm);
+}
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  accent-color: var(--midnight);
+  margin: 0;
+}
+.choiceOn {
+  border-color: var(--midnight);
+  background: var(--white);
+  color: var(--midnight);
+  font-weight: 700;
+}
+.optionMark {
+  flex: none;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 1.125rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--midnight);
+  color: var(--white);
+}
+
+/* ─── Round 1 account cards ──────────────────────────────── */
+.cardGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.875rem;
+}
+@media (min-width: 720px) {
+  .cardGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1040px) {
+  .cardGrid { grid-template-columns: repeat(3, 1fr); }
+}
+.account {
+  background: var(--shoreline);
+  border: 2px solid var(--mist);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.accountQuoted {
+  border-color: var(--teal);
+  background: var(--white);
+  box-shadow: inset 0 6px 0 var(--teal);
+}
+.accountHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.accountName {
+  font-family: var(--heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--midnight);
+}
+.accountId {
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--slate);
+}
+.accountCategory {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--slate);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0.25rem 0 0;
+}
+.stats dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--deep-teal);
+}
+.stats dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--midnight);
+}
+.statBig {
+  font-family: var(--heading);
+  font-size: 1.375rem;
+  color: var(--teal) !important;
+}
+.dots {
+  letter-spacing: 0.05em;
+  color: var(--midnight);
+}
+.dotsOff {
+  color: var(--mist);
+}
+.capitalize {
+  text-transform: capitalize;
+}
+.note {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--white);
+  border-left: 4px solid var(--teal);
+  font-size: 0.9375rem;
+  color: var(--storm);
+}
+.toggle {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.toggleBtn {
+  min-height: 2.875rem;
+  font-family: var(--heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 2px solid var(--mist);
+  background: var(--white);
+  color: var(--slate);
+  cursor: pointer;
+}
+.toggleDecline {
+  background: var(--storm);
+  border-color: var(--storm);
+  color: var(--white);
+}
+.toggleQuote {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+}
+
+/* Sticky live panel */
+.livePanel {
+  /* Sticky, not fixed: it pins while the cards scroll, then stops above the bottom banner. */
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  background: var(--midnight);
+  color: var(--white);
+  box-shadow: 0 -4px 16px rgba(23, 45, 50, 0.25);
+  padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom));
+}
+.liveInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr 1fr;
+  gap: 0.5rem;
+}
+.liveStat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.liveLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--shoreline-teal);
+  line-height: 1.2;
+}
+.liveValue {
+  font-family: var(--heading);
+  font-size: clamp(1.25rem, 5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.liveOf {
+  font-size: 0.6em;
+  color: var(--shoreline-teal);
+}
+.liveOver {
+  color: #ffd27a;
+}
+.liveWarning {
+  max-width: 1120px;
+  margin: 0.375rem auto 0;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: #ffd27a;
+}
+.liveWarning::before {
+  content: '⚠ ';
+}
+
+/* ─── Round 2 ────────────────────────────────────────────── */
+.tileGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.875rem;
+}
+@media (min-width: 720px) {
+  .tileGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1040px) {
+  .tileGrid { grid-template-columns: repeat(3, 1fr); }
+}
+.tile {
+  background: var(--shoreline);
+  border: 1px solid var(--mist);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.tileQuestion {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--deep-teal);
+}
+.tileName {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--midnight);
+}
+.tileValue {
+  margin: 0.25rem 0 0;
+  font-family: var(--heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--teal);
+}
+.tileDetail {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--slate);
+}
+.tileFlag {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--midnight);
+}
+.healthRow {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.375rem;
+}
+.healthBtn {
+  min-height: 2.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid var(--mist);
+  background: var(--white);
+  color: var(--slate);
+  cursor: pointer;
+  padding: 0.25rem;
+}
+.health_green {
+  background: var(--green-bg);
+  border: 2px solid var(--green);
+  color: var(--green);
+}
+.health_amber {
+  background: var(--amber-bg);
+  border: 2px solid var(--amber);
+  color: var(--amber);
+}
+.health_red {
+  background: var(--red-bg);
+  border: 2px solid var(--red);
+  color: var(--red);
+}
+.reasonsRow {
+  display: grid;
+  gap: 0.875rem;
+  margin: 1.25rem 0;
+}
+@media (min-width: 720px) {
+  .reasonsRow { grid-template-columns: 1fr 1fr; }
+}
+.reasons {
+  border: 1px solid var(--mist);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+}
+.reasonsTitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--deep-teal);
+}
+.reasonsList {
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.reasonsList div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.reasonsList dd {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--midnight);
+}
+.eventCard {
+  background: var(--midnight);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+.eventTitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--heading);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+}
+.eventSymptom {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--white);
+}
+
+/* ─── Round 3 ────────────────────────────────────────────── */
+.scorecard {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.0625rem;
+}
+.scorecard caption {
+  text-align: left;
+}
+.scorecard th,
+.scorecard td {
+  padding: 0.625rem 0.25rem;
+  border-bottom: 1px solid var(--mist);
+  vertical-align: top;
+}
+.scorecard th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--midnight);
+}
+.scorecard td {
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--midnight);
+  padding-left: 1rem;
+}
+.subtotal th,
+.subtotal td {
+  border-top: 2px solid var(--midnight);
+  background: var(--shoreline);
+}
+.rowNote {
+  display: block;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--slate);
+}
+.hardStopList {
+  margin: 0.375rem 0 0;
+  padding-left: 1.125rem;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: var(--storm);
+}
+.finalScore {
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  background: var(--midnight);
+  border-radius: 12px;
+  text-align: center;
+}
+.finalValue {
+  margin: 0;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 16vw, 6rem);
+  line-height: 1;
+  color: var(--white);
+}
+.finalNote {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--shoreline-teal);
+}
+.lesson {
+  background: var(--shoreline);
+  border: 1px solid var(--mist);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+.lessonTitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--midnight);
+}
+.lessonText {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+.answerList {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.answerList dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--deep-teal);
+}
+.answerList dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--midnight);
+}
+.yourPick {
+  display: block;
+  font-weight: 400;
+  color: var(--slate);
+}
+
+/* ─── Warning banner (bluefields-web skill text, bottom only) ─ */
+.warningBanner {
+  background-color: #0b0e0e;
+  color: #ffffff;
+  font-family: 'Outfit', Arial, Helvetica, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+.warningLabel {
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-right: 0.5rem;
+}
+.warningBody {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
