@@ -1,0 +1,351 @@
+/* Facilitator view. Colour tokens and fonts come from .app in PortfolioGame.module.css. */
+.host {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+/* ─── Above the fold: timer + QR ─────────────────────────── */
+.top {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 1000px) {
+  .top {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.timer {
+  background: var(--midnight);
+  color: var(--white);
+  border-radius: 16px;
+  padding: 1rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+}
+.timerDone {
+  background: var(--deep-teal);
+}
+.timerLabel {
+  margin: 0;
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 2.25rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--shoreline-teal);
+}
+.timerDone .timerLabel {
+  color: var(--white);
+}
+/* Read from 40 ft: ~6–8 in tall digits on a typical 10 ft projected image at 1280 or 1920 wide. */
+.timerDigits {
+  margin: 0;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: min(19vw, 44vh);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+  white-space: nowrap;
+}
+.timerControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.timerBtn,
+.timerBtnOutline {
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  min-height: 3.25rem;
+  min-width: 9rem;
+  padding: 0.625rem 1.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.timerBtn {
+  background: var(--white);
+  color: var(--midnight);
+  border: 2px solid var(--white);
+}
+.timerBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.timerBtnOutline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--shoreline-teal);
+}
+.timerBtn:focus-visible,
+.timerBtnOutline:focus-visible {
+  outline: 3px solid var(--shoreline-teal);
+  outline-offset: 3px;
+}
+
+.qr {
+  background: var(--shoreline);
+  border: 1px solid var(--mist);
+  border-radius: 16px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+}
+.qrLabel {
+  margin: 0 0 0.5rem;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  color: var(--midnight);
+}
+.qrImage {
+  display: block;
+  width: min(100%, 40vh, 420px);
+  aspect-ratio: 1;
+  background: var(--white);
+  padding: 0.5rem;
+  border-radius: 8px;
+}
+.qrUrl {
+  margin: 0.75rem 0 0;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.9vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--midnight);
+  overflow-wrap: normal; /* break only at the <wbr> after the domain */
+}
+
+/* ─── Panels ─────────────────────────────────────────────── */
+.panel {
+  margin-top: 1.25rem;
+  border: 1px solid var(--mist);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.panelTitle {
+  margin: 0;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.5vw, 2.75rem);
+  color: var(--midnight);
+}
+.panelHint {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--slate);
+  font-size: 1rem;
+}
+
+/* Scoreboard */
+.board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.boardRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.625rem 1rem;
+  background: var(--shoreline);
+  border: 2px solid var(--mist);
+  border-radius: 12px;
+}
+.boardLeader {
+  background: var(--white);
+  border-color: var(--teal);
+  box-shadow: inset 8px 0 0 var(--teal);
+}
+.boardTable {
+  margin: 0;
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--deep-teal);
+}
+.boardName {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+  color: var(--midnight);
+  min-width: 0;
+}
+.leaderTag {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--teal);
+  border-radius: 999px;
+  padding: 0.25rem 0.875rem;
+}
+.boardRow:not(.boardLeader) .scoreWrap {
+  grid-column: 4;
+}
+.scoreWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-self: end;
+}
+.scoreInput {
+  width: 7.5rem;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+  text-align: right;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid var(--mist);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--midnight);
+}
+.scoreInput:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+.scoreInvalid {
+  border-color: var(--red);
+}
+.scoreShown {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+  color: var(--teal);
+  min-width: 6.5ch;
+  text-align: right;
+}
+.scoreError {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+@media (max-width: 640px) {
+  .boardRow {
+    grid-template-columns: 1fr auto;
+  }
+  .boardRow:not(.boardLeader) .scoreWrap,
+  .scoreWrap {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* Answer key */
+.keyGrid {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .keyGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1500px) {
+  .keyGrid { grid-template-columns: repeat(3, 1fr); }
+}
+.keyCard {
+  background: var(--shoreline);
+  border: 1px solid var(--mist);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+.keyTitle {
+  margin: 0.25rem 0 0.75rem;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--midnight);
+}
+.keyList {
+  margin: 0 0 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.keyList dt {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--deep-teal);
+}
+.keyList dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--midnight);
+}
+.keyLesson {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Per-table QR codes (for checking the table tents) */
+.tableQrGrid {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+.tableQr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+.tableQr img {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1;
+  background: var(--white);
+  border: 1px solid var(--mist);
+  border-radius: 8px;
+}
+.tableQrName {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--midnight);
+}
+.tableQrUrl {
+  font-size: 0.875rem;
+  color: var(--slate);
+}
+
+.reset {
+  margin-top: 1.5rem;
+}
