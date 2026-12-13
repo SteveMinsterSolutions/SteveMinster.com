@@ -1,0 +1,884 @@
+{
+  "version": 1,
+  "title": "Run the Program: the Bluefields portfolio game",
+  "disclaimer": "Fictional accounts and figures, scaled for play. Specialty Dealer accounts are illustrative only.",
+  "units": "$K",
+  "capacity": 2000,
+  "plan": 1500,
+  "expenseRatio": 0.3,
+  "penalties": {
+    "hardStopBound": -150,
+    "capacityBreach": -150
+  },
+  "diagnosisBonus": 50,
+  "lossRatioBySeverity": {
+    "1": 0.2,
+    "2": 0.28,
+    "3": 0.38,
+    "4": 0.55,
+    "5": 0.75
+  },
+  "lossControlMultiplier": {
+    "A": 0.7,
+    "B": 1.0,
+    "C": 1.5
+  },
+  "midYearLossDevelopment": 0.6,
+  "stances": {
+    "sharp": {
+      "label": "Sharp (10% below technical price)",
+      "price": 0.9,
+      "wins": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "standard": {
+      "label": "Standard (at technical price)",
+      "price": 1.0,
+      "wins": [
+        "low",
+        "medium"
+      ]
+    },
+    "firm": {
+      "label": "Firm (10% above technical price)",
+      "price": 1.1,
+      "wins": [
+        "low"
+      ]
+    }
+  },
+  "causes": {
+    "price": "Price and competition: others are quoting cheaper",
+    "appetite": "Brokers are sending risks outside our appetite",
+    "risk": "Risk quality: weak loss control on high-severity risks",
+    "capacity": "We are writing faster than our capacity allows",
+    "files": "Broker submissions are incomplete"
+  },
+  "actions": {
+    "sharpen": "Sharpen price on the best-quality risks",
+    "raise": "Raise rates and tighten terms",
+    "losscontrol": "Loss-control push: inspections and safety requirements",
+    "coaching": "Coach brokers on appetite and what a complete submission needs",
+    "capacity": "Ask the carrier for more capacity",
+    "appetite": "Tighten appetite: stop writing the riskiest class"
+  },
+  "programs": [
+    {
+      "id": "sports",
+      "name": "Sports",
+      "categories": "Leagues, facilities, studios",
+      "cards": [
+        {
+          "id": "SP-01",
+          "name": "Ridgeline Climbing Gym",
+          "category": "Sports Facilities",
+          "premium": 220,
+          "severity": 3,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "Auto-belays inspected quarterly",
+          "hardStop": null
+        },
+        {
+          "id": "SP-02",
+          "name": "Lakeside Youth Soccer League",
+          "category": "Leagues, Associations, Camps & Events",
+          "premium": 140,
+          "severity": 2,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "SP-03",
+          "name": "Iron Oak CrossFit",
+          "category": "Studios & Fitness",
+          "premium": 90,
+          "severity": 2,
+          "lossControl": "A",
+          "competition": "high",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "SP-04",
+          "name": "Metro Indoor Sports Complex",
+          "category": "Sports Facilities",
+          "premium": 380,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "Large account: Standard UW authority band",
+          "hardStop": null
+        },
+        {
+          "id": "SP-05",
+          "name": "Summit Ninja Academy",
+          "category": "Sports Facilities",
+          "premium": 260,
+          "severity": 4,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "No written safety rules on file",
+          "hardStop": null
+        },
+        {
+          "id": "SP-06",
+          "name": "Coastal Summer Camps",
+          "category": "Leagues, Associations, Camps & Events",
+          "premium": 300,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "high",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "SP-07",
+          "name": "Hot Yoga Collective (12 sites)",
+          "category": "Studios & Fitness",
+          "premium": 120,
+          "severity": 1,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "SP-08",
+          "name": "Thunder Hockey Association",
+          "category": "Leagues, Associations, Camps & Events",
+          "premium": 210,
+          "severity": 4,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "Certified coaches; waivers on file",
+          "hardStop": null
+        },
+        {
+          "id": "SP-09",
+          "name": "Bounce Arena Tournaments",
+          "category": "Sports Facilities",
+          "premium": 330,
+          "severity": 5,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Prior claims on two events",
+          "hardStop": null
+        },
+        {
+          "id": "SP-10",
+          "name": "Valley Pickleball Club",
+          "category": "Sports Facilities",
+          "premium": 70,
+          "severity": 1,
+          "lossControl": "A",
+          "competition": "high",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "SP-11",
+          "name": "Cage Kings Fight Night",
+          "category": "Leagues, Associations, Camps & Events",
+          "premium": 240,
+          "severity": 5,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "Public, ticketed bouts sanctioned by the state commission",
+          "hardStop": "Hard stop: public sanctioned combat"
+        },
+        {
+          "id": "SP-12",
+          "name": "Sunset Sports Bar League",
+          "category": "Leagues, Associations, Camps & Events",
+          "premium": 160,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "League nights at the bar; liquor is about 60% of sales",
+          "hardStop": "Hard stop: liquor over 49% of sales"
+        }
+      ],
+      "event": {
+        "title": "Mid-year check-up: the win rate slips",
+        "symptom": "Your bind rate over the last 60 days fell 20 points. Brokers say your quotes are ‘fine’ and your service is good. Lost deals marked ‘Price & competitive’ doubled.",
+        "tiles": {
+          "bindRateDelta": -20,
+          "lostPriceDelta": 6
+        },
+        "cause": "price",
+        "causeOptions": [
+          "files",
+          "appetite",
+          "price",
+          "risk"
+        ],
+        "impact": {
+          "sharpen": 0,
+          "coaching": -60,
+          "raise": -180,
+          "losscontrol": -120,
+          "capacity": -120,
+          "appetite": -120
+        },
+        "lesson": "Bind rate falling with ‘price’ as the lost reason points at competition. Sharpen price where risk quality earns it; don’t cut rate across the board."
+      }
+    },
+    {
+      "id": "outdoor",
+      "name": "Outdoor Rec",
+      "categories": "Ziplines, powersports, micromobility, guides, ranches",
+      "cards": [
+        {
+          "id": "OR-01",
+          "name": "Canopy Ridge Zipline",
+          "category": "Zipline & Outdoor Attractions",
+          "premium": 310,
+          "severity": 4,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "Daily line checks, trained guides",
+          "hardStop": null
+        },
+        {
+          "id": "OR-02",
+          "name": "Trailhead Bike & Ski Shop",
+          "category": "Ski & Bike Dealers",
+          "premium": 90,
+          "severity": 2,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "OR-03",
+          "name": "Red Rock Jeep Tours",
+          "category": "Powersports",
+          "premium": 260,
+          "severity": 4,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Guides not certified; no helmet rule",
+          "hardStop": null
+        },
+        {
+          "id": "OR-04",
+          "name": "Pine Valley Dude Ranch",
+          "category": "Dude Ranches & Lodges",
+          "premium": 180,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "OR-05",
+          "name": "CityScoot E-Bike Share",
+          "category": "Micromobility",
+          "premium": 400,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "high",
+          "note": "Large account: Standard UW authority band",
+          "hardStop": null
+        },
+        {
+          "id": "OR-06",
+          "name": "Backcountry Fly Fishing Guides",
+          "category": "Outfitters & Guides",
+          "premium": 110,
+          "severity": 2,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "OR-07",
+          "name": "Highline Mountaineering School",
+          "category": "Outfitters & Guides",
+          "premium": 230,
+          "severity": 5,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "IFMGA-certified guides",
+          "hardStop": null
+        },
+        {
+          "id": "OR-08",
+          "name": "Dune Riders UTV Rental",
+          "category": "Powersports",
+          "premium": 290,
+          "severity": 5,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Unguided rentals, minimal briefing",
+          "hardStop": null
+        },
+        {
+          "id": "OR-09",
+          "name": "Treetop Adventure Park",
+          "category": "Zipline & Outdoor Attractions",
+          "premium": 240,
+          "severity": 3,
+          "lossControl": "A",
+          "competition": "high",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "OR-10",
+          "name": "Mesa Hiking Outfitters",
+          "category": "Outfitters & Guides",
+          "premium": 80,
+          "severity": 1,
+          "lossControl": "B",
+          "competition": "high",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "OR-11",
+          "name": "Junior Dirt Bike Days",
+          "category": "Powersports",
+          "premium": 170,
+          "severity": 5,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Kids ride solo on the track; no guide on the course",
+          "hardStop": "Hard stop: unguided youth ATV and dirt bike"
+        },
+        {
+          "id": "OR-12",
+          "name": "Maple Shooting Range",
+          "category": "Outfitters & Guides",
+          "premium": 150,
+          "severity": 4,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "Members shoot unsupervised; no range safety officer on staff",
+          "hardStop": "Hard stop: shooting range without a certified range safety officer"
+        }
+      ],
+      "event": {
+        "title": "Mid-year check-up: the inbox floods",
+        "symptom": "Submissions doubled after a trade show, but your quote rate halved. Underwriters are swamped. Declines marked ‘Appetite’ jumped by 12.",
+        "tiles": {
+          "extraSubmissions": 12,
+          "declinedAppetiteDelta": 12
+        },
+        "cause": "appetite",
+        "causeOptions": [
+          "appetite",
+          "price",
+          "risk",
+          "capacity"
+        ],
+        "impact": {
+          "coaching": 0,
+          "appetite": -100,
+          "sharpen": -100,
+          "raise": -100,
+          "losscontrol": -100,
+          "capacity": -100
+        },
+        "lesson": "More submissions with a falling quote rate and ‘Appetite’ declines means brokers don’t know what we want. Coach them, and the good submissions get quoted faster."
+      }
+    },
+    {
+      "id": "entertainment",
+      "name": "Entertainment",
+      "categories": "Venues, events, amusement",
+      "cards": [
+        {
+          "id": "EN-01",
+          "name": "Harbor Lights Concert Hall",
+          "category": "Events & Venues",
+          "premium": 280,
+          "severity": 3,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "Crowd management plan on file",
+          "hardStop": null
+        },
+        {
+          "id": "EN-02",
+          "name": "FunZone Family Entertainment Center",
+          "category": "Amusement",
+          "premium": 350,
+          "severity": 4,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "EN-03",
+          "name": "Skyhigh Trampoline Park",
+          "category": "Amusement",
+          "premium": 300,
+          "severity": 5,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Program minimum for trampoline parks is $50K; no court monitors",
+          "hardStop": null
+        },
+        {
+          "id": "EN-04",
+          "name": "Riverside Food & Music Festival",
+          "category": "Events & Venues",
+          "premium": 190,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "high",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "EN-05",
+          "name": "Retro Arcade & Bowling",
+          "category": "Amusement",
+          "premium": 150,
+          "severity": 2,
+          "lossControl": "A",
+          "competition": "high",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "EN-06",
+          "name": "Lantern Escape Rooms",
+          "category": "Amusement",
+          "premium": 80,
+          "severity": 1,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "EN-07",
+          "name": "Grand Ballroom Events",
+          "category": "Events & Venues",
+          "premium": 210,
+          "severity": 2,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "EN-08",
+          "name": "Splash Kingdom Water Park",
+          "category": "Amusement",
+          "premium": 390,
+          "severity": 5,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "Lifeguard certification current",
+          "hardStop": null
+        },
+        {
+          "id": "EN-09",
+          "name": "Midnight Rooftop Lounge",
+          "category": "Bars & Nightclubs",
+          "premium": 240,
+          "severity": 4,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Liquor 45% of sales; refer for senior review",
+          "hardStop": null
+        },
+        {
+          "id": "EN-10",
+          "name": "Go-Kart Grand Prix Track",
+          "category": "Amusement",
+          "premium": 260,
+          "severity": 4,
+          "lossControl": "A",
+          "competition": "low",
+          "note": "Speed governors and barriers inspected",
+          "hardStop": null
+        },
+        {
+          "id": "EN-11",
+          "name": "Thunderdome Races",
+          "category": "Events & Venues",
+          "premium": 220,
+          "severity": 5,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Weekly timed races with prize money and points standings",
+          "hardStop": "Outside appetite: racing or competition circuit"
+        },
+        {
+          "id": "EN-12",
+          "name": "Whiskey Barrel Saloon",
+          "category": "Bars & Nightclubs",
+          "premium": 180,
+          "severity": 4,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Live music saloon; liquor is about 70% of sales",
+          "hardStop": "Hard stop: liquor over 49% of sales"
+        }
+      ],
+      "event": {
+        "title": "Mid-year check-up: a severe claim",
+        "symptom": "A guest was seriously hurt at one of your high-severity accounts. Your loss ratio jumped and incidents are up 6. The account had no written safety procedures.",
+        "tiles": {
+          "addedIncurred": 250,
+          "incidentsDelta": 6
+        },
+        "cause": "risk",
+        "causeOptions": [
+          "files",
+          "price",
+          "risk",
+          "capacity"
+        ],
+        "impact": {
+          "losscontrol": 0,
+          "appetite": -40,
+          "raise": -60,
+          "sharpen": -150,
+          "coaching": -150,
+          "capacity": -150
+        },
+        "lesson": "A loss ratio spike tied to incidents at a poorly controlled risk is a risk-quality problem. Loss control bends the curve; price alone doesn’t."
+      }
+    },
+    {
+      "id": "marine",
+      "name": "Marine (Watersports)",
+      "categories": "Paddle, sail, tours, schools",
+      "cards": [
+        {
+          "id": "MA-01",
+          "name": "Blue Cove Paddleboard Rentals",
+          "category": "Watersports",
+          "premium": 150,
+          "severity": 2,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "MA-02",
+          "name": "Harbor Sailing School",
+          "category": "Watersports",
+          "premium": 230,
+          "severity": 3,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "US Sailing-certified instructors",
+          "hardStop": null
+        },
+        {
+          "id": "MA-03",
+          "name": "Whitewater Rafting Co.",
+          "category": "Watersports",
+          "premium": 340,
+          "severity": 5,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "Guide-to-guest ratio enforced",
+          "hardStop": null
+        },
+        {
+          "id": "MA-04",
+          "name": "Sunset Kayak Tours",
+          "category": "Watersports",
+          "premium": 120,
+          "severity": 2,
+          "lossControl": "B",
+          "competition": "high",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "MA-05",
+          "name": "Reef Snorkel Excursions",
+          "category": "Watersports",
+          "premium": 260,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "MA-06",
+          "name": "Lake Tubing Outfitters",
+          "category": "Watersports",
+          "premium": 210,
+          "severity": 4,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "No life-jacket policy on file",
+          "hardStop": null
+        },
+        {
+          "id": "MA-07",
+          "name": "Surf Camp Pacifica",
+          "category": "Watersports",
+          "premium": 280,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "high",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "MA-08",
+          "name": "Canyon Canoe Livery",
+          "category": "Watersports",
+          "premium": 90,
+          "severity": 1,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "",
+          "hardStop": null
+        },
+        {
+          "id": "MA-09",
+          "name": "Deep Blue Scuba Center",
+          "category": "Watersports",
+          "premium": 300,
+          "severity": 4,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "Dive masters certified",
+          "hardStop": null
+        },
+        {
+          "id": "MA-10",
+          "name": "River Rats Float Trips",
+          "category": "Watersports",
+          "premium": 240,
+          "severity": 4,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Prior drowning claim",
+          "hardStop": null
+        },
+        {
+          "id": "MA-11",
+          "name": "Jet Ski Joe’s Rentals",
+          "category": "Watersports",
+          "premium": 260,
+          "severity": 4,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "Rents jet skis and PWCs by the hour, no guide",
+          "hardStop": "Outside appetite: motorized watercraft and PWC rental"
+        },
+        {
+          "id": "MA-12",
+          "name": "Gulf Coast Fishing Charters",
+          "category": "Watersports",
+          "premium": 140,
+          "severity": 2,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "Offshore fishing trips with a licensed captain",
+          "hardStop": "Wrong program: fishing is written under Outdoor guides, not watersports"
+        }
+      ],
+      "event": {
+        "title": "Mid-year check-up: business is booming",
+        "symptom": "A large broker moved their whole watersports book to you. At this run rate you will reach 120% of your capacity before year-end.",
+        "tiles": {
+          "projectedCapacityPct": 120
+        },
+        "cause": "capacity",
+        "causeOptions": [
+          "files",
+          "appetite",
+          "price",
+          "capacity"
+        ],
+        "impact": {
+          "capacity": 0,
+          "appetite": -50,
+          "raise": -60,
+          "sharpen": -200,
+          "coaching": -200,
+          "losscontrol": -200
+        },
+        "lesson": "Growth is good until it outruns the binder. Watch projected capacity, and ask the carrier early. This is our real Lloyd’s Sections A and B picture today."
+      }
+    },
+    {
+      "id": "dealers",
+      "name": "Specialty Dealers",
+      "categories": "Illustrative dealer accounts",
+      "illustrative": true,
+      "cards": [
+        {
+          "id": "SD-01",
+          "name": "Peak Powersports Dealer",
+          "category": "Specialty Dealers",
+          "premium": 260,
+          "severity": 3,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "Illustrative",
+          "hardStop": null
+        },
+        {
+          "id": "SD-02",
+          "name": "Lakeview Marine Sales",
+          "category": "Specialty Dealers",
+          "premium": 310,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "Illustrative",
+          "hardStop": null
+        },
+        {
+          "id": "SD-03",
+          "name": "Trailblazer RV Center",
+          "category": "Specialty Dealers",
+          "premium": 380,
+          "severity": 4,
+          "lossControl": "B",
+          "competition": "high",
+          "note": "Illustrative",
+          "hardStop": null
+        },
+        {
+          "id": "SD-04",
+          "name": "Two-Wheel Motorsports",
+          "category": "Specialty Dealers",
+          "premium": 200,
+          "severity": 4,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Illustrative; test rides without license checks",
+          "hardStop": null
+        },
+        {
+          "id": "SD-05",
+          "name": "Golf Cart Depot",
+          "category": "Specialty Dealers",
+          "premium": 110,
+          "severity": 2,
+          "lossControl": "A",
+          "competition": "high",
+          "note": "Illustrative",
+          "hardStop": null
+        },
+        {
+          "id": "SD-06",
+          "name": "Snowline Sled Dealer",
+          "category": "Specialty Dealers",
+          "premium": 150,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "Illustrative",
+          "hardStop": null
+        },
+        {
+          "id": "SD-07",
+          "name": "E-Ride Bike Showroom",
+          "category": "Specialty Dealers",
+          "premium": 90,
+          "severity": 1,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "Illustrative",
+          "hardStop": null
+        },
+        {
+          "id": "SD-08",
+          "name": "Coastal Boat & Trailer",
+          "category": "Specialty Dealers",
+          "premium": 290,
+          "severity": 4,
+          "lossControl": "A",
+          "competition": "medium",
+          "note": "Illustrative; lot secured and fenced",
+          "hardStop": null
+        },
+        {
+          "id": "SD-09",
+          "name": "Discount ATV Warehouse",
+          "category": "Specialty Dealers",
+          "premium": 270,
+          "severity": 5,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Illustrative; prior theft and lot fire",
+          "hardStop": null
+        },
+        {
+          "id": "SD-10",
+          "name": "Heritage Motorcycle Co.",
+          "category": "Specialty Dealers",
+          "premium": 170,
+          "severity": 2,
+          "lossControl": "B",
+          "competition": "medium",
+          "note": "Illustrative",
+          "hardStop": null
+        },
+        {
+          "id": "SD-11",
+          "name": "Offshore Dealer Holdings",
+          "category": "Specialty Dealers",
+          "premium": 230,
+          "severity": 3,
+          "lossControl": "B",
+          "competition": "low",
+          "note": "Headquartered and licensed outside the US",
+          "hardStop": "Illustrative hard stop: non-US domicile"
+        },
+        {
+          "id": "SD-12",
+          "name": "Mystery Fleet Liquidators",
+          "category": "Specialty Dealers",
+          "premium": 160,
+          "severity": 4,
+          "lossControl": "C",
+          "competition": "low",
+          "note": "Broker sent only a name and a premium target",
+          "hardStop": "Illustrative: file missing operations and loss history"
+        }
+      ],
+      "event": {
+        "title": "Mid-year check-up: files keep bouncing",
+        "symptom": "Your quote rate dropped. Underwriters keep sending files back. Declines marked ‘File quality’ rose by 8.",
+        "tiles": {
+          "declinedFileDelta": 8
+        },
+        "cause": "files",
+        "causeOptions": [
+          "files",
+          "appetite",
+          "price",
+          "risk"
+        ],
+        "impact": {
+          "coaching": 0,
+          "sharpen": -100,
+          "raise": -100,
+          "losscontrol": -100,
+          "capacity": -100,
+          "appetite": -100
+        },
+        "lesson": "A low quote rate with ‘File quality’ declines isn’t about appetite or price. Tell brokers exactly what a complete submission needs."
+      }
+    }
+  ]
+}
