@@ -35,6 +35,7 @@ function play(id: string, quoted: (p: Program) => string[], stance: string, caus
 
 // ─── Criterion 3 ────────────────────────────────────────────────────────────
 
+// Unrounded totals: 525.49, 496.10, 417.32, 507.62, -239.32. Sports sits 0.01 below 525.5, so a small config edit can flip it to 526.
 const expected: [string, string, () => ReturnType<typeof play>, number][] = [
   ['Sports', 'quality + sharp + right call', () => play('sports', quality, 'sharp'), 525],
   ['Outdoor Rec', 'quality + sharp + right call', () => play('outdoor', quality, 'sharp'), 496],
